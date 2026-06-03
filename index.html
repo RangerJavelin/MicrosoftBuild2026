@@ -7,8 +7,7 @@
 <script>
   (() => {
     const param = new URLSearchParams(window.location.search).get("clawpilotTheme");
-    const theme =
-      param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    const theme = param || "light";
     document.documentElement.setAttribute("data-theme", theme);
   })();
 </script>
@@ -477,7 +476,7 @@ footer a:hover { text-decoration: underline; }
     <div class="grid">
 
       <div class="card">
-        <div class="badge-row"><span class="badge new">New category</span><span class="badge preview">Private preview</span></div>
+        <div class="badge-row"><span class="badge new">New category</span><span class="badge preview">Frontier Program</span></div>
         <h4>Microsoft Scout</h4>
         <p>First "Autopilot" — always-on agent with its own Entra identity. Built on OpenClaw, integrated across Teams, Outlook, OneDrive, SharePoint. Coordinates meetings, surfaces risks, blocks deliverable time.</p>
         <div class="partner-note"><strong>Partner play:</strong> Frontier-program advisory, Intune policy configuration, governance design for per-agent identities.</div>
