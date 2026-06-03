@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Microsoft Build 2026 — Partner Brief</title>
+<script>
+  (() => {
+    const param = new URLSearchParams(window.location.search).get("clawpilotTheme");
+    const theme =
+      param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --cp-bg: #f7f4ef;
+  --cp-bg-elevated: #fcfbf8;
+  --cp-surface: #ffffff;
+  --cp-surface-soft: #f5f5f5;
+  --cp-border: #dedede;
+  --cp-border-strong: #919191;
+  --cp-text: #242424;
+  --cp-text-muted: #5c5c5c;
+  --cp-text-soft: #6f6f6f;
+  --cp-accent: #b11f4b;
+  --cp-accent-hover: #9a1a41;
+  --cp-accent-soft: rgba(177, 31, 75, 0.08);
+  --cp-accent-fg: #ffffff;
+  --cp-success: #16a34a;
+  --cp-danger: #dc2626;
+  --cp-warning: #f59e0b;
+  --cp-link: #0078d4;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+  --cp-overlay: rgba(255, 255, 255, 0.8);
+  --cp-panel: rgba(255, 255, 255, 0.86);
+  --cp-panel-strong: rgba(255, 255, 255, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.55);
+  --cp-highlight: rgba(177, 31, 75, 0.12);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --cp-bg: #3d3b3a;
+  --cp-bg-elevated: #343231;
+  --cp-surface: #292929;
+  --cp-surface-soft: #2e2e2e;
+  --cp-border: #474747;
+  --cp-border-strong: #5f5f5f;
+  --cp-text: #dedede;
+  --cp-text-muted: #919191;
+  --cp-text-soft: #b0b0b0;
+  --cp-accent: #fd8ea1;
+  --cp-accent-hover: #fb7b91;
+  --cp-accent-soft: rgba(253, 142, 161, 0.14);
+  --cp-accent-fg: #1a1a1a;
+  --cp-success: #4ade80;
+  --cp-danger: #f87171;
+  --cp-warning: #fbbf24;
+  --cp-link: #4da6ff;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+  --cp-overlay: rgba(41, 41, 41, 0.88);
+  --cp-panel: rgba(41, 41, 41, 0.72);
+  --cp-panel-strong: rgba(41, 41, 41, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.04);
+  --cp-highlight: rgba(253, 142, 161, 0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--cp-bg);
+  color: var(--cp-text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+
+/* ---------- Header ---------- */
+header.hero {
+  background: var(--cp-bg-elevated);
+  border: 1px solid var(--cp-border);
+  border-radius: 16px;
+  padding: 40px 40px 32px;
+  box-shadow: 0 0 2px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.14);
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+}
+header.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--cp-accent-soft) 0%, transparent 60%);
+  pointer-events: none;
+}
+.eyebrow {
+  display: inline-block;
+  background: var(--cp-accent);
+  color: var(--cp-accent-fg);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  position: relative;
+}
+h1 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-bottom: 12px;
+  position: relative;
+}
+.subtitle {
+  font-size: 1.15rem;
+  color: var(--cp-text-muted);
+  max-width: 780px;
+  position: relative;
+}
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 24px;
+  font-size: 0.875rem;
+  color: var(--cp-text-soft);
+  position: relative;
+}
+.meta-row span strong {
+  color: var(--cp-text);
+  font-weight: 600;
+}
+
+/* ---------- Theme toggle ---------- */
+.theme-toggle {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: var(--cp-surface);
+  border: 1px solid var(--cp-border);
+  color: var(--cp-text);
+  padding: 6px 12px;
+  border-radius: 0.625rem;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-family: inherit;
+  z-index: 5;
+}
+.theme-toggle:hover { background: var(--cp-surface-soft); }
+
+/* ---------- Three Themes ---------- */
+.themes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 40px;
+}
+.theme-card {
+  background: var(--cp-surface);
+  border: 1px solid var(--cp-border);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 0 2px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.14);
+}
+.theme-card .num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px; height: 32px;
+  border-radius: 999px;
+  background: var(--cp-accent-soft);
+  color: var(--cp-accent);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.theme-card h3 {
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+  color: var(--cp-text);
+}
+.theme-card p {
+  font-size: 0.9rem;
+  color: var(--cp-text-muted);
+}
+
+/* ---------- Section headings ---------- */
+.section {
+  margin-bottom: 40px;
+  scroll-margin-top: 16px;
+}
+h2.section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+h2.section-title .bar {
+  width: 4px;
+  height: 24px;
+  background: var(--cp-accent);
+  border-radius: 2px;
+}
+.section-lede {
+  color: var(--cp-text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+  margin-left: 16px;
+}
+
+/* ---------- Cards grid ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.card {
+  background: var(--cp-surface);
+  border: 1px solid var(--cp-border);
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: 0 0 2px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.14);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 2px rgba(0,0,0,0.18), 0 4px 12px rgba(0,0,0,0.10);
+}
+.card .badge-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--cp-surface-soft);
+  color: var(--cp-text-muted);
+  border: 1px solid var(--cp-border);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.badge.ga { background: rgba(22,163,74,0.10); color: var(--cp-success); border-color: rgba(22,163,74,0.25); }
+.badge.preview { background: rgba(245,158,11,0.10); color: var(--cp-warning); border-color: rgba(245,158,11,0.30); }
+.badge.oss { background: var(--cp-accent-soft); color: var(--cp-accent); border-color: var(--cp-accent-soft); }
+.badge.new { background: var(--cp-accent); color: var(--cp-accent-fg); border-color: var(--cp-accent); }
+html[data-theme="dark"] .badge.ga { background: rgba(74,222,128,0.15); color: var(--cp-success); }
+html[data-theme="dark"] .badge.preview { background: rgba(251,191,36,0.15); color: var(--cp-warning); }
+
+.card h4 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--cp-text);
+}
+.card p {
+  font-size: 0.9rem;
+  color: var(--cp-text-muted);
+  margin-bottom: 12px;
+}
+.card .partner-note {
+  font-size: 0.825rem;
+  background: var(--cp-accent-soft);
+  border-left: 3px solid var(--cp-accent);
+  padding: 8px 12px;
+  border-radius: 0 8px 8px 0;
+  color: var(--cp-text);
+}
+.card .partner-note strong { color: var(--cp-accent); }
+.card .link {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--cp-link);
+  text-decoration: none;
+}
+.card .link:hover { text-decoration: underline; }
+
+/* ---------- TOC chips ---------- */
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 32px;
+  padding: 16px;
+  background: var(--cp-surface-soft);
+  border: 1px solid var(--cp-border);
+  border-radius: 12px;
+}
+.toc a {
+  font-size: 0.825rem;
+  color: var(--cp-text);
+  background: var(--cp-surface);
+  padding: 6px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  border: 1px solid var(--cp-border);
+  transition: all 0.15s ease;
+}
+.toc a:hover {
+  background: var(--cp-accent);
+  color: var(--cp-accent-fg);
+  border-color: var(--cp-accent);
+}
+
+/* ---------- Top picks ---------- */
+.top-picks {
+  background: linear-gradient(135deg, var(--cp-accent-soft), transparent 70%);
+  border: 1px solid var(--cp-border);
+  border-radius: 16px;
+  padding: 28px 32px;
+  margin-bottom: 40px;
+}
+.top-picks h2 {
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.top-picks h2 .star { color: var(--cp-accent); }
+.top-picks ol {
+  list-style: none;
+  counter-reset: pick;
+}
+.top-picks ol li {
+  counter-increment: pick;
+  padding: 12px 0 12px 48px;
+  position: relative;
+  border-bottom: 1px solid var(--cp-border);
+}
+.top-picks ol li:last-child { border-bottom: none; }
+.top-picks ol li::before {
+  content: counter(pick);
+  position: absolute;
+  left: 0; top: 12px;
+  width: 32px; height: 32px;
+  background: var(--cp-accent);
+  color: var(--cp-accent-fg);
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.top-picks ol li strong {
+  color: var(--cp-text);
+  display: block;
+  margin-bottom: 2px;
+}
+.top-picks ol li span {
+  font-size: 0.9rem;
+  color: var(--cp-text-muted);
+}
+
+/* ---------- Footer ---------- */
+footer {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--cp-border);
+  text-align: center;
+  font-size: 0.825rem;
+  color: var(--cp-text-soft);
+}
+footer a { color: var(--cp-link); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .themes, .grid, .grid-3 { grid-template-columns: 1fr; }
+  h1 { font-size: 1.8rem; }
+  header.hero { padding: 28px 24px; }
+  .top-picks { padding: 22px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HERO -->
+  <header class="hero">
+    <button class="theme-toggle" onclick="
+      const cur = document.documentElement.getAttribute('data-theme');
+      document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+    ">🌓 Theme</button>
+    <span class="eyebrow">Microsoft Build 2026 · Partner Brief</span>
+    <h1>Build fast. Stay in control. Ship the agentic era.</h1>
+    <p class="subtitle">A scannable summary of every major Build 2026 announcement — what it is, what's new, and what it unlocks for partners selling, building, or securing on Microsoft.</p>
+    <div class="meta-row">
+      <span><strong>Event:</strong> Microsoft Build 2026</span>
+      <span><strong>Dates:</strong> 2–3 June 2026</span>
+      <span><strong>Location:</strong> San Francisco, CA</span>
+      <span><strong>Audience:</strong> Microsoft Partners</span>
+    </div>
+  </header>
+
+  <!-- THREE THEMES -->
+  <section class="themes">
+    <div class="theme-card">
+      <span class="num">1</span>
+      <h3>Intelligence that's truly yours</h3>
+      <p>Microsoft IQ — Work IQ, Fabric IQ, Foundry IQ, and the new Web IQ — grounds every agent in your customer's context, plus the world's knowledge.</p>
+    </div>
+    <div class="theme-card">
+      <span class="num">2</span>
+      <h3>The full stack, built your way</h3>
+      <p>Silicon → OS → tools → cloud. Model-diverse, open, heterogeneous at every layer. Windows for developers, period.</p>
+    </div>
+    <div class="theme-card">
+      <span class="num">3</span>
+      <h3>What comes next</h3>
+      <p>Agentic systems move from code to human progress — amplifying scientists, researchers, and a new generation of agent-first devices.</p>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <nav class="toc">
+    <a href="#picks">⭐ Top picks for partners</a>
+    <a href="#agents">🤖 Agents &amp; Autopilots</a>
+    <a href="#security">🛡️ Security &amp; Governance</a>
+    <a href="#windows">🪟 Windows &amp; Devices</a>
+    <a href="#data">📊 Data, Apps &amp; Web</a>
+    <a href="#models">🧠 Models &amp; Tuning</a>
+    <a href="#future">🚀 Future Computing</a>
+  </nav>
+
+  <!-- TOP PICKS -->
+  <section id="picks" class="top-picks">
+    <h2><span class="star">★</span> Top 5 announcements partners should lead with</h2>
+    <ol>
+      <li>
+        <strong>Microsoft Scout — first "Autopilot" agent</strong>
+        <span>Always-on personal agent built on OpenClaw, governed by Entra identity. New conditional-access &amp; Purview design conversations for every M365 customer.</span>
+      </li>
+      <li>
+        <strong>Agent Control Specification (ACS)</strong>
+        <span>Open spec for runtime agent governance. The single artifact that lets security teams enforce policy across any framework — huge for regulated industries.</span>
+      </li>
+      <li>
+        <strong>Microsoft IQ (GA) + Web IQ (new)</strong>
+        <span>Context layer across GitHub Copilot, Foundry, and Copilot Studio — plus an AI-first web grounding API ~2.5× faster than the next best alternative.</span>
+      </li>
+      <li>
+        <strong>Frontier Tuning + 7 new MAI models</strong>
+        <span>RL-based tuning inside the customer's compliance boundary. MAI-tuned Excel model matches GPT-5.4 at ~10× efficiency. Available via Forward Deployed Engineers.</span>
+      </li>
+      <li>
+        <strong>MDASH + Defender for Cloud ↔ GitHub Code Security</strong>
+        <span>End-to-end shift-left story: multi-model agentic code scanning that flows straight into runtime protection. Easy DevSecOps motion.</span>
+      </li>
+    </ol>
+  </section>
+
+  <!-- AGENTS -->
+  <section id="agents" class="section">
+    <h2 class="section-title"><span class="bar"></span>🤖 Agents &amp; Autopilots</h2>
+    <p class="section-lede">A new platform for building, deploying, and operating agents — plus the first always-on agent class.</p>
+    <div class="grid">
+
+      <div class="card">
+        <div class="badge-row"><span class="badge new">New category</span><span class="badge preview">Private preview</span></div>
+        <h4>Microsoft Scout</h4>
+        <p>First "Autopilot" — always-on agent with its own Entra identity. Built on OpenClaw, integrated across Teams, Outlook, OneDrive, SharePoint. Coordinates meetings, surfaces risks, blocks deliverable time.</p>
+        <div class="partner-note"><strong>Partner play:</strong> Frontier-program advisory, Intune policy configuration, governance design for per-agent identities.</div>
+      </div>
+
+      <div class="card">
+        <div class="badge-row"><span class="badge ga">GA</span><span class="badge oss">Open source</span></div>
+        <h4>Microsoft Agent Framework</h4>
+        <p>Unifies Semantic Kernel + AutoGen. Stable across Python and .NET. Agent harness with skills, memory, middleware. Integrates with GitHub Copilot SDK and Claude Agent SDK.</p>
+        <div class="partner-note"><strong>Partner play:</strong> Migrate existing SK / AutoGen customer code, accelerate multi-agent solution delivery.</div>
+      </div>
+
+      <div class="card">
+        <div class="badge-row"><span class="badge ga">GA</span><span class="badge new">Build, Deploy, Operate</span></div>
+        <h4>Foundry Agent Service updates</h4>
+        <p>Hosted agents, long-running routines, publish to Teams &amp; M365 Copilot. New tracing, evaluation, and an <strong>Agent Optimizer</strong> closing the loop from production failures to fixes.</p>
+        <div class="partner-note"><strong>Partner play:</strong> Production-ize customers' prototype agents; managed-services upsell on observability &amp; tuning.</div>
+      </div>
+
+      <div class="card">
+        <div class="badge-row"><span class="badge ga">GA</span></div>
+        <h4>Foundry Toolkit for VS Code</h4>
+        <p>Create, test, debug, and deploy agents end-to-end from the editor. Local trace visualization, step-by-step inspection, Toolbox connections, one-click deploy to Foundry Agent Service.</p>
+        <div class="partner-note"><strong>Partner play:</strong> Developer enablement workshops; embed in your accelerator IP.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECURITY -->
+  <section id="security" class="section">
+    <h2 class="section-title"><span class="bar"></span>🛡️ Security &amp; Governance</h2>
+    <p class="section-lede">The biggest theme for security partners — runtime governance, shift-left code scanning, and local-agent protection.</p>
+    <div class="grid">
+
+      <div class="card">
+        <div class="badge-row"><span class="badge new">New</span><span class="badge oss">Open spec + ref impl</span></div>
+        <h4>Agent Control Specification (ACS)</h4>
+        <p>Portable manifest defining <em>where, when, and how</em> policies are evaluated across the agent lifecycle. Framework-, runtime-, and policy-engine-agnostic. Lives in Microsoft's Agent Governance Toolkit on GitHub.</p>
+        <div class="partner-note"><strong>Partner play:</strong> Lead governance conversations in BFSI, public sector, healthcare. Build managed agent-policy services.</div>
+      </div>
+
+      <div class="card">
+        <div class="badge-row"><span class="badge oss">Open source</span></div>
+        <h4>ASSERT — executable evals</h4>
+        <p>Converts natural-language behavior specs into evaluation pipelines: auto-generated taxonomy → stratified test cases → scoring against policy. Released under <code>responsibleai/ASSERT</code>.</p>
+        <div class="partner-note"><strong>Partner play:</strong> Embed in customer AI assurance &amp; red-team services; required artifact for regulated AI deployments.</div>
+      </div>
+
+      <div class="card">
+        <div class="badge-row"><span class="badge preview">Expanded preview</span></div>
+        <h4>Codename MDASH + GitHub Code Security</h4>
+        <p>Multi-model agentic code scanning with native GitHub Code Security ↔ Defender for Cloud integration. One pipeline from code to runtime — closing the shift-left gap.</p>
+        <div class="partner-note"><strong>Partner play:</strong> Bundle into existing DevSecOps offerings; cross-sell Defender for Cloud + GitHub Advanced Security.</div>
+      </div>
+
+      <div class="card">
+        <div class="badge-row"><span class="badge new">New</span></div>
+        <h4>Defender for local agents, claws &amp; OSS runtimes</h4>
+        <p>Unified visibility, control, and enforcement extended to local AI agents and open runtimes on endpoints. Reduces a brand-new risk surface as agents move to the desktop.</p>
+        <div class="partner-note"><strong>Partner play:</strong> Refresh endpoint-security playbooks; MSSP detection content for agent telemetry.</div>
+      </div>
+
+      <div class="card">
+        <div class="badge-row"><span class="badge preview">Preview · July</span></div>
+        <h4>Agent 365 + MXC native on Windows</h4>
+        <p>Defender, Entra, Intune, and Purview enforcement applied directly to local agents via Microsoft Execution Containers.</p>
+        <div class="partner-note"><strong>Partner play:</strong> Modern Work + Security cross-pillar deals; M365 E5 reinforcement.</div>
+      </div>
+
+      <div class="card">
+        <div class="badge-row"><span class="badge preview">Live session BRK251</span></div>
+        <h4>Securing AI in production · Defender for Cloud</h4>
+        <p>Extends Defender for Cloud posture &amp; threat protection to production AI workloads and Foundry agents.</p>
+        <div class="partner-note"><strong>Partner play:</strong> Cloud-security customers can adopt without new SKU sprawl.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WINDOWS -->
+  <section id="windows" class="section">
+    <h2 class="section-title"><span class="bar"></span>🪟 Windows &amp; Devices</h2>
+    <p class="section-lede">Windows reframed as the trusted platform for agent developers — with new containment, dev experience, and silicon.</p>
+    <div class="grid">
+
+      <div class="card">
+        <div class="badge-row"><span class="badge preview">Early preview</span><span class="badge new">SDK</span></div>
+        <h4>Microsoft Execution Containers (MXC) SDK</h4>
+        <p>Policy-driven execution layer. Declare what an agent can access (files, network) with runtime-enforced containment. Composable isolation based on intent and risk.</p>
+        <div class="partner-note"><strong>Partner play:</strong> Build secure agent ISV products; NVIDIA OpenShell already integrating.</div>
+      </div>
+
+      <div class="card">
+        <div class="badge-row"><span class="badge oss">Open source</span></div>
+        <h4>OpenClaw native on Windows (via MXC)</h4>
+        <p>Windows node and gateway run contained. Companion app for easy install and management. Foundation under Microsoft Scout.</p>
+        <div class="partner-note"><strong>Partner play:</strong> Build vertical claws; contribute upstream for visibility.</div>
+      </div>
+
+      <div class="card">
+        <div class="badge-row"><span class="badge ga">GA</span></div>
+        <h4>Windows 365 for Agents</h4>
+        <p>Managed Cloud PCs purpose-built for computer-using agents — secure, governed execution of enterprise workflows.</p>
+        <div class="partner-note"><strong>Partner play:</strong> Reposition Cloud PC for the agentic era; new W365 SKU motion.</div>
+      </div>
+
+      <div class="card">
+        <div class="badge-row"><span class="badge preview">Coming months</span><span class="badge new">On-device SLM</span></div>
+        <h4>Aion 1.0 Instruct &amp; Aion 1.0 Plan</h4>
+        <p>New on-device small language models. <strong>Aion Plan</strong> adds reasoning + tool calling for <em>fully local</em> agentic capabilities — no cloud round trip.</p>
+        <div class="partner-note"><strong>Partner play:</strong> Disconnected / sovereign / regulated scenarios; edge-AI ISV plays.</div>
+      </div>
+
+      <div class="card">
+        <div class="badge-row"><span class="badge ga">GA</span></div>
+        <h4>Windows Developer Experience refresh</h4>
+        <p>Coreutils for Windows (GA), WSL containers (preview), Intelligent Terminal (experimental), Windows Developer Configurations (GA), Windows Development Skills for agents (GA).</p>
+        <div class="partner-note"><strong>Partner play:</strong> Developer-enablement training; modernize legacy Windows dev shops.</div>
+      </div>
+
+      <div class="card">
+        <div class="badge-row"><span class="badge new">Hardware</span></div>
+        <h4>Surface RTX Spark Dev Box</h4>
+        <p>Purpose-built dev hardware powered by NVIDIA RTX Spark silicon. Up to <strong>1 petaflop</strong> of AI compute with 128 GB memory.</p>
+        <div class="partner-note"><strong>Partner play:</strong> Premium dev workstation refresh cycle; AI/ML practice differentiation.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DATA -->
+  <section id="data" class="section">
+    <h2 class="section-title"><span class="bar"></span>📊 Data, Apps &amp; Web</h2>
+    <p class="section-lede">Grounding gets a major upgrade and Fabric becomes a full application runtime.</p>
+    <div class="grid">
+
+      <div class="card">
+        <div class="badge-row"><span class="badge new">New API suite</span></div>
+        <h4>Web IQ</h4>
+        <p>AI-native web grounding APIs — a search engine <em>for agents</em>. Built on Bing, re-architected ground-up. Returns relevant passages ~2.5× faster than next-best alternative. Honors robots.txt and publisher controls.</p>
+        <div class="partner-note"><strong>Partner play:</strong> Replace fragile RAG-over-Bing stacks; reference architecture refresh.</div>
+      </div>
+
+      <div class="card">
+        <div class="badge-row"><span class="badge oss">Open source</span><span class="badge new">SDK + CLI</span></div>
+        <h4>Rayfin for Microsoft Fabric</h4>
+        <p>Define a complete app backend in code (data, identity, APIs, policies). Deploy directly to Fabric as a first-class artifact. App data lands in OneLake — instant analytics, no pipelines.</p>
+        <div class="partner-note"><strong>Partner play:</strong> Modernize ISV backends onto Fabric; sell governed app+data combined.</div>
+      </div>
+
+      <div class="card">
+        <div class="badge-row"><span class="badge ga">GA</span><span class="badge preview">App preview</span></div>
+        <h4>Microsoft Discovery</h4>
+        <p>Agentic R&amp;D platform now generally available, with a new local desktop <strong>Discovery app</strong> for researchers and students. Connects institutional knowledge, simulation, validation, and review.</p>
+        <div class="partner-note"><strong>Partner play:</strong> Life sciences, materials, semiconductors, energy — vertical co-sell with strong governance.</div>
+      </div>
+
+      <div class="card">
+        <div class="badge-row"><span class="badge ga">GA · 16 June</span></div>
+        <h4>Work IQ APIs</h4>
+        <p>Programmatic access to the workplace intelligence layer — people, emails, documents, meetings, and their connections across M365.</p>
+        <div class="partner-note"><strong>Partner play:</strong> Replace bespoke Graph stitching; faster time-to-value for context-aware agents.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MODELS -->
+  <section id="models" class="section">
+    <h2 class="section-title"><span class="bar"></span>🧠 Models &amp; Tuning</h2>
+    <p class="section-lede">Microsoft's own model family expands, and tuning moves inside the customer's compliance boundary.</p>
+    <div class="grid">
+
+      <div class="card">
+        <div class="badge-row"><span class="badge new">7 new models</span></div>
+        <h4>MAI model family</h4>
+        <p>Seven new MAI models trained from scratch — zero distillation. Distributed via Foundry, OpenRouter, Fireworks, Baseten. Developers can tune weights themselves. Co-designed with Maia 200 silicon (1.4× efficiency).</p>
+        <div class="partner-note"><strong>Partner play:</strong> Sovereign / open-weight requirements; price–performance positioning against frontier labs.</div>
+      </div>
+
+      <div class="card">
+        <div class="badge-row"><span class="badge preview">Private preview (FDE)</span></div>
+        <h4>Frontier Tuning</h4>
+        <p>Reinforcement-learning environments that train inside your compliance boundary on your data and workflows. MAI-tuned Excel model = GPT-5.4 quality at ~10× efficiency. Coming to Copilot Studio and Foundry.</p>
+        <div class="partner-note"><strong>Partner play:</strong> Industry-specific model differentiation; recurring tuning + eval engagements.</div>
+      </div>
+
+      <div class="card">
+        <div class="badge-row"><span class="badge new">Partnership</span></div>
+        <h4>Mayo Clinic frontier health model</h4>
+        <p>Co-created clinical reasoning model. Deployed first at Mayo, then available via Azure Foundry. Owned by Mayo Clinic.</p>
+        <div class="partner-note"><strong>Partner play:</strong> Healthcare SI &amp; ISV opportunity for downstream deployment.</div>
+      </div>
+
+      <div class="card">
+        <div class="badge-row"><span class="badge ga">GA</span></div>
+        <h4>Microsoft IQ context layer</h4>
+        <p>Single context layer across GitHub Copilot, Microsoft Foundry, and Copilot Studio. Foundry IQ ties world knowledge + enterprise knowledge + the live web.</p>
+        <div class="partner-note"><strong>Partner play:</strong> Anchor every agent solution on IQ to reduce groundedness/hallucination risk.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FUTURE -->
+  <section id="future" class="section">
+    <h2 class="section-title"><span class="bar"></span>🚀 Future Computing</h2>
+    <p class="section-lede">A glimpse at where agent-first interaction takes the next generation of devices.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="badge-row"><span class="badge new">Concept reveal</span></div>
+        <h4>Project Solara</h4>
+        <p>From the Applied Sciences Group — a software platform plus tailored hardware for <strong>agent-first</strong> experiences. Two enterprise concept devices revealed. Vision: a diverse ecosystem of agent-first form factors.</p>
+        <div class="partner-note"><strong>Partner play:</strong> Early signal for hardware OEM &amp; design partners; long-term industry-vertical device opportunities.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Built from the official Microsoft Build 2026 announcements · 2–3 June 2026 · San Francisco</p>
+    <p style="margin-top:6px;">Prepared by JARVIS for EPS ASEAN &amp; Korea Security · <a href="https://aka.ms/build2026-news">aka.ms/build2026-news</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
